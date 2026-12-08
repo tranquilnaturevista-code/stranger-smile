@@ -64,6 +64,10 @@ def gate_problems(text):
         problems.append("entry must be one line with no control characters")
     if "\ufffd" in text:
         problems.append("entry contains a Unicode replacement character")
+    if not text.endswith((".", "!", "?")):
+        problems.append("entry must end as one complete sentence")
+    if sum(text.count(mark) for mark in ".!?") != 1:
+        problems.append("entry must contain exactly one sentence-ending mark")
     return problems
 
 
